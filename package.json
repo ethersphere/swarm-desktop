@@ -11,6 +11,7 @@
   "repository": "https://github.com/ethersphere/swarm-desktop",
   "main": "dist/desktop/src/index.js",
   "scripts": {
+    "prepare": "husky",
     "start": "concurrently -n \"desktop,ui\" \"cross-env-shell NODE_ENV=development 'pnpm run clean && pnpm run build && electron-forge start'\" \"cd ui && pnpm start\"",
     "package": "electron-forge package",
     "make": "electron-forge make",
@@ -31,8 +32,7 @@
     "lint:fix": "eslint . --report-unused-disable-directives --no-cache --max-warnings=5 --fix && cd ui && pnpm run lint:fix",
     "check:types": "tsc --project tsconfig.json --noEmit && cd ui && tsc --project tsconfig.json --noEmit",
     "test:unit": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "init:husky": "pnpm husky install"
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [
     "bee",

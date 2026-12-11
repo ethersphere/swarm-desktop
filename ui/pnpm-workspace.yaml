@@ -1,4 +1,6 @@
 allowBuilds:
+  # Lets the pre-release workflow install bee-dashboard from any commit of its repo and build it (prepare).
+  '@ethersphere/bee-dashboard@git+https://github.com/ethersphere/bee-dashboard.git': true
   esbuild: true
   unrs-resolver: true
 minimumReleaseAgeExclude:
