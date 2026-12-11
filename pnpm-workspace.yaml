@@ -9,3 +9,8 @@ allowBuilds:
 
 patchedDependencies:
   electron-installer-redhat@3.4.0: patches/electron-installer-redhat@3.4.0.patch
+
+# @electron/rebuild@3 (via @electron-forge/* 7.x) depends on @electron/node-gyp
+# from a pinned GitHub commit, which pnpm 11 rejects by default. Remove this
+# once Forge is on 8.x (@electron/rebuild 4.x uses node-gyp from npm).
+blockExoticSubdeps: false
