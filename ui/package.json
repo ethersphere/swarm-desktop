@@ -48,11 +48,5 @@
       "last 1 safari version"
     ]
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@ethersphere/bee-dashboard",
-      "esbuild",
-      "unrs-resolver"
-    ]
-  }
+  "packageManager": "pnpm@11.29.0"
 }
