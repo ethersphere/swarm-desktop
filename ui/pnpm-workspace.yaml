@@ -4,7 +4,3 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@ethersphere/bee-dashboard@0.37.1'
   - '@solarpunkltd/file-manager-lib@1.1.1'
-onlyBuiltDependencies:
-  - '@ethersphere/bee-dashboard'
-  - esbuild
-  - unrs-resolver
