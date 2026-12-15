@@ -43,21 +43,11 @@ jobs:
       - name: Install custom Bee Dashboard
         if: github.event.inputs.dashboard != ''
         working-directory: ui
+        shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           DASHBOARD_REF: ${{ github.event.inputs.dashboard }}
-        # pnpm 11 only lets a git-hosted package run its build (prepare) when its exact
-        # tarball URL is in allowBuilds, so resolve the ref to a commit and allow that one.
-        run: |
-          set -euo pipefail
-          SHA=$(gh api "repos/ethersphere/bee-dashboard/commits/$DASHBOARD_REF" --jq .sha)
-          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::cannot resolve dashboard ref"; exit 1; }
-          SHA="$SHA" node -e '
-            const fs = require("fs")
-            const key = `"@ethersphere/bee-dashboard@https://codeload.github.com/ethersphere/bee-dashboard/tar.gz/${process.env.SHA}"`
-            const yaml = fs.readFileSync("pnpm-workspace.yaml", "utf8").replace(/^allowBuilds:\n/m, `$&  ${key}: true\n`)
-            fs.writeFileSync("pnpm-workspace.yaml", yaml)'
-          pnpm install "github:ethersphere/bee-dashboard#$SHA"
+        # The build (prepare) of this git dependency is allowed in ui/pnpm-workspace.yaml (allowBuilds).
+        run: pnpm install "github:ethersphere/bee-dashboard#$DASHBOARD_REF"
 
       - name: Replace Version in package.json
         uses: jossef/action-set-json-field@v1
@@ -100,6 +90,8 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch }}
 
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           cache: 'pnpm'
@@ -124,21 +116,11 @@ jobs:
       - name: Install custom Bee Dashboard
         if: github.event.inputs.dashboard != ''
         working-directory: ui
+        shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           DASHBOARD_REF: ${{ github.event.inputs.dashboard }}
-        # pnpm 11 only lets a git-hosted package run its build (prepare) when its exact
-        # tarball URL is in allowBuilds, so resolve the ref to a commit and allow that one.
-        run: |
-          set -euo pipefail
-          SHA=$(gh api "repos/ethersphere/bee-dashboard/commits/$DASHBOARD_REF" --jq .sha)
-          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::cannot resolve dashboard ref"; exit 1; }
-          SHA="$SHA" node -e '
-            const fs = require("fs")
-            const key = `"@ethersphere/bee-dashboard@https://codeload.github.com/ethersphere/bee-dashboard/tar.gz/${process.env.SHA}"`
-            const yaml = fs.readFileSync("pnpm-workspace.yaml", "utf8").replace(/^allowBuilds:\n/m, `$&  ${key}: true\n`)
-            fs.writeFileSync("pnpm-workspace.yaml", yaml)'
-          pnpm install "github:ethersphere/bee-dashboard#$SHA"
+        # The build (prepare) of this git dependency is allowed in ui/pnpm-workspace.yaml (allowBuilds).
+        run: pnpm install "github:ethersphere/bee-dashboard#$DASHBOARD_REF"
 
       - name: Replace Version in package.json
         uses: jossef/action-set-json-field@v1

@@ -127,7 +127,6 @@ Desktop repo.
 
 There are several handy scripts:
 
-- `pnpm run init:husky` that initializes husky for commit linting
 - `pnpm run purge:data` that purges the Desktop's data folder
 - `pnpm run purge:logs` that purges the Desktop's logs folder
 
