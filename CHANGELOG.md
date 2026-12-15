@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.56.5](https://github.com/ethersphere/swarm-desktop/compare/v0.56.4...v0.56.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ci:** pre-release bee-dashboard install and husky prepare ([#597](https://github.com/ethersphere/swarm-desktop/issues/597)) ([bb1be9b](https://github.com/ethersphere/swarm-desktop/commit/bb1be9b0c484a2d2ad6b196e6289e00a21f6b737))
+
+
+### Miscellaneous
+
+* set code owners (at least 2 per repo) ([#595](https://github.com/ethersphere/swarm-desktop/issues/595)) ([f4a7c9f](https://github.com/ethersphere/swarm-desktop/commit/f4a7c9f5d253e1a021af63aa0566c1c7f2fb7e46))
+
 ## [0.56.4](https://github.com/ethersphere/swarm-desktop/compare/v0.56.3...v0.56.4) (2026-11-17)
 
 
